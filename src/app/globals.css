@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0e0a18;
+  --color-surface: #17122a;
+  --color-fg: #f0ebfa;
+  --color-fg-dim: #b8afd0;
+  --color-muted: #6e648a;
+  --color-line: #221a3a;
+
+  --color-lilac: #b5a0ec;
+  --color-lilac-soft: #d8c7ff;
+  --color-violet-deep: #2a1d4e;
+
+  --font-sans: "omyu_pretty", -apple-system, BlinkMacSystemFont, system-ui,
+    sans-serif;
+  --font-display: "omyu_pretty", -apple-system, BlinkMacSystemFont, system-ui,
+    sans-serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    opacity: 1;
+    transition: opacity 0.2s ease;
+  }
+
+  html.fonts-loading body {
+    opacity: 0;
+    transition: none;
+  }
+
+  ::selection {
+    background-color: var(--color-lilac);
+    color: var(--color-bg);
+  }
+
+  @font-face {
+    font-family: "omyu_pretty";
+    src: url("/fonts/omyu_pretty.woff2") format("woff2");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+  }
+}
+
+@layer utilities {
+  .text-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .text-display-italic {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    color: var(--color-lilac);
+  }
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .animate-reveal {
+    animation: reveal 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
