@@ -26,6 +26,9 @@ yarn-error.log*
 .env*.local
 .env
 
+# user uploads (contact form)
+/public/uploads
+
 # vercel
 .vercel
 

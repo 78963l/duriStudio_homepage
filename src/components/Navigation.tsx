@@ -59,7 +59,7 @@ export default function Navigation() {
         </ul>
 
         <Link
-          href="/#contact"
+          href="/contact"
           className="hidden items-center gap-2 rounded-full bg-[color:var(--color-lilac)] px-5 py-2.5 text-[14px] text-[color:var(--color-bg)] transition-all hover:bg-[color:var(--color-lilac-soft)] md:inline-flex"
         >
           프로젝트 의뢰

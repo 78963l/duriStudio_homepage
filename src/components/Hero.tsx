@@ -25,9 +25,9 @@ export default function Hero() {
           className="animate-reveal mt-10 max-w-xl text-[18px] leading-[1.75] text-[color:var(--color-fg-dim)]"
           style={{ animationDelay: "0.2s" }}
         >
-          저희 두리스튜디오는 자달(Zadal) 같은 자체 서비스를 운영하면서,
-          브랜드의 디지털 제품을 기획·디자인·개발·운영까지 하나의 톤으로
-          만듭니다.
+          저희 두리스튜디오는 자체 서비스를 직접 만들고 운영해온 경험을
+          바탕으로, 브랜드의 디지털 제품을 기획·디자인·개발·운영까지 하나의
+          톤으로 만듭니다.
         </p>
 
         <div

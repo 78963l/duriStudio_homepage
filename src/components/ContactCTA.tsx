@@ -25,17 +25,17 @@ export default function ContactCTA() {
 
         <div className="mt-14 flex flex-wrap items-center gap-4">
           <Link
-            href="mailto:zadal.official@gmail.com"
+            href="/contact"
             className="inline-flex items-center gap-2 rounded-full bg-[color:var(--color-lilac)] px-6 py-3.5 text-[15px] text-[color:var(--color-bg)] transition-all hover:bg-[color:var(--color-lilac-soft)]"
           >
-            zadal.official@gmail.com
+            프로젝트 문의하기
             <span aria-hidden>→</span>
           </Link>
           <Link
-            href="https://cal.com/duri"
+            href="mailto:zadal.official@gmail.com"
             className="inline-flex items-center gap-2 px-2 py-3.5 text-[15px] text-[color:var(--color-fg-dim)] hover:text-[color:var(--color-fg)]"
           >
-            30분 미팅 바로 예약
+            zadal.official@gmail.com
           </Link>
         </div>
 
