@@ -23,7 +23,7 @@ yarn-debug.log*
 yarn-error.log*
 
 # local env files
-.env*.local
+.env*
 .env
 
 # user uploads (contact form)
@@ -35,3 +35,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# scripts/env.mjs pull 백업 (비밀값 포함)
+*.env*.bak
+.env*.bak
+
+# 배포 임시 산출물
+/deploy_temp/
+*-build.tar.gz
+/.deploy.lock/

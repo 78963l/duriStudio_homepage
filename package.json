@@ -4,9 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "WATCHPACK_POLLING=true CHOKIDAR_USEPOLLING=true next dev",
+    "prebuild": "node scripts/env.mjs pull production --strict",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "env:diff": "node scripts/env.mjs diff",
+    "env:pull": "node scripts/env.mjs pull",
+    "env:push": "node scripts/env.mjs push"
   },
   "dependencies": {
     "@types/pg": "^8.23.1",
