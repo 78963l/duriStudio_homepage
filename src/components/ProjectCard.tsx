@@ -16,7 +16,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         {project.heroImage ? (
           <Image
             src={project.heroImage}
-            alt={`${project.name} preview`}
+            alt={`${project.name} — ${project.tagline}`}
             fill
             className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
             sizes="(min-width: 768px) 50vw, 100vw"

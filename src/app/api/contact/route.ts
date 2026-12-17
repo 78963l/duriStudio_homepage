@@ -65,8 +65,8 @@ export async function POST(req: NextRequest) {
   const contactName = str(form.get("contact_name"), 100);
   const company = str(form.get("company"), 200);
   const position = str(form.get("position"), 100);
-  const phone = str(form.get("phone"), 50);
   const email = str(form.get("email"), 200);
+  const phone = str(form.get("phone"), 30);
   const message = str(form.get("message"), 5000);
   const agreedRaw = form.get("agree_privacy");
   const agreed = agreedRaw === "on" || agreedRaw === "true" || agreedRaw === "1";
@@ -74,9 +74,11 @@ export async function POST(req: NextRequest) {
   const errors: Record<string, string> = {};
   if (!projectName) errors.project_name = "프로젝트명을 입력해 주세요.";
   if (!contactName) errors.contact_name = "담당자 이름을 입력해 주세요.";
-  if (!phone) errors.phone = "연락처를 입력해 주세요.";
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
     errors.email = "올바른 이메일을 입력해 주세요.";
+  const phoneDigits = phone.replace(/\D/g, "");
+  if (!phone || phoneDigits.length < 9 || phoneDigits.length > 15)
+    errors.phone = "올바른 휴대폰번호를 입력해 주세요.";
   if (!message) errors.message = "문의 내용을 입력해 주세요.";
   if (!agreed) errors.agree_privacy = "개인정보 수집·이용에 동의해 주세요.";
 
@@ -132,7 +134,7 @@ export async function POST(req: NextRequest) {
         contactName,
         company || null,
         position || null,
-        phone || null,
+        phone,
         email,
         message,
         fileRelPath,

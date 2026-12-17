@@ -1,15 +1,37 @@
 import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
+import { BreadcrumbJsonLd, ContactPageJsonLd } from "@/components/JsonLd";
+
+const CONTACT_DESCRIPTION =
+  "두리스튜디오에 프로젝트를 문의해 주세요. 48시간 안에 회신드리고, 1시간 무료 디스커버리 미팅 후 제안서를 전달합니다.";
 
 export const metadata: Metadata = {
   title: "Contact — 프로젝트 문의",
-  description:
-    "두리스튜디오에 프로젝트를 문의해 주세요. 48시간 안에 회신드립니다.",
+  description: CONTACT_DESCRIPTION,
+  alternates: { canonical: "/contact" },
+  openGraph: {
+    type: "website",
+    url: "/contact",
+    title: "Contact — Duri Studio",
+    description: CONTACT_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact — Duri Studio",
+    description: CONTACT_DESCRIPTION,
+  },
 };
 
 export default function ContactPage() {
   return (
     <section className="relative overflow-hidden bg-[color:var(--color-bg)] px-6 pb-32 pt-32 md:px-10 md:pt-40">
+      <ContactPageJsonLd />
+      <BreadcrumbJsonLd
+        items={[
+          { name: "홈", url: "/" },
+          { name: "Contact", url: "/contact" },
+        ]}
+      />
       <div className="pointer-events-none absolute left-1/2 top-0 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-[color:var(--color-lilac)] opacity-[0.08] blur-[160px]" />
 
       <div className="relative mx-auto w-full max-w-[880px]">

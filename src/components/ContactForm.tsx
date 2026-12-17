@@ -175,23 +175,6 @@ export default function ContactForm() {
         </div>
 
         <div>
-          <label className={labelClass} htmlFor="phone">
-            연락처 <span className="text-[color:var(--color-lilac)]">*</span>
-          </label>
-          <input
-            id="phone"
-            name="phone"
-            type="tel"
-            maxLength={50}
-            inputMode="tel"
-            placeholder="010-0000-0000"
-            className={inputClass}
-            required
-          />
-          {errors.phone && <p className={errorClass}>{errors.phone}</p>}
-        </div>
-
-        <div>
           <label className={labelClass} htmlFor="email">
             이메일 <span className="text-[color:var(--color-lilac)]">*</span>
           </label>
@@ -206,6 +189,24 @@ export default function ContactForm() {
             required
           />
           {errors.email && <p className={errorClass}>{errors.email}</p>}
+        </div>
+
+        <div>
+          <label className={labelClass} htmlFor="phone">
+            휴대폰번호 <span className="text-[color:var(--color-lilac)]">*</span>
+          </label>
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            inputMode="tel"
+            maxLength={30}
+            placeholder="010-1234-5678"
+            autoComplete="tel"
+            className={inputClass}
+            required
+          />
+          {errors.phone && <p className={errorClass}>{errors.phone}</p>}
         </div>
       </div>
 
@@ -275,7 +276,7 @@ export default function ContactForm() {
               </li>
               <li>
                 <span className="text-[color:var(--color-muted)]">· 필수 항목&nbsp;:</span>{" "}
-                연락처(Phone), 이메일(Email), 담당자 이름(Name),
+                이메일(Email), 휴대폰번호(Phone), 담당자 이름(Name),
                 프로젝트명(Project name), 문의 내용(Inquiry contents)
               </li>
               <li>

@@ -1,7 +1,9 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getProject, projects } from "@/lib/projects";
+import { BreadcrumbJsonLd, ProjectJsonLd } from "@/components/JsonLd";
 
 export async function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -11,13 +13,40 @@ export async function generateMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>;
-}) {
+}): Promise<Metadata> {
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
+
+  const title = `${project.name} — ${project.tagline}`;
+  const description = project.description;
+  const url = `/work/${project.slug}`;
+  const image = project.heroImage ?? "/opengraph-image.png";
+
   return {
-    title: `${project.name} · Duri Studio`,
-    description: project.tagline,
+    title: project.name,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "article",
+      url,
+      title,
+      description,
+      images: [
+        {
+          url: image,
+          width: 1200,
+          height: 630,
+          alt: `${project.name} — ${project.tagline}`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [image],
+    },
   };
 }
 
@@ -36,6 +65,14 @@ export default async function ProjectDetail({
 
   return (
     <article style={{ ["--accent" as string]: accent }}>
+      <ProjectJsonLd project={project} />
+      <BreadcrumbJsonLd
+        items={[
+          { name: "홈", url: "/" },
+          { name: "Work", url: "/work" },
+          { name: project.name, url: `/work/${project.slug}` },
+        ]}
+      />
       {/* Header */}
       <section className="px-6 pt-32 md:px-10 md:pt-40">
         <div className="mx-auto w-full max-w-[1200px]">
@@ -85,7 +122,7 @@ export default async function ProjectDetail({
             <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl">
               <Image
                 src={project.heroImage}
-                alt={`${project.name} hero`}
+                alt={`${project.name} — ${project.tagline}`}
                 fill
                 className="object-cover"
                 sizes="(min-width: 1024px) 1400px, 100vw"
@@ -291,7 +328,7 @@ export default async function ProjectDetail({
                   <div className="relative aspect-[9/19] overflow-hidden rounded-[22px] border border-[color:var(--color-line)] bg-[color:var(--color-surface)] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.5)]">
                     <Image
                       src={src}
-                      alt={`${project.name} screen ${i + 1}`}
+                      alt={`${project.name} 앱 화면 ${i + 1} — ${project.tagline}`}
                       fill
                       className="object-cover"
                       sizes="(min-width: 768px) 30vw, 50vw"

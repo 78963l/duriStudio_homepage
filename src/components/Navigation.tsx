@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const links = [
@@ -12,6 +13,7 @@ const links = [
 ];
 
 export default function Navigation() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -22,6 +24,8 @@ export default function Navigation() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  if (pathname?.startsWith("/admin")) return null;
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
@@ -30,15 +34,22 @@ export default function Navigation() {
           : "bg-transparent"
       }`}
     >
-      <nav className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-5 md:px-10">
-        <Link href="/" className="flex items-center gap-3">
+      <nav
+        aria-label="주 메뉴"
+        className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-5 md:px-10"
+      >
+        <Link
+          href="/"
+          aria-label="Duri Studio 홈으로"
+          className="flex items-center gap-3"
+        >
           <Image
-            src="/logo-ds.png"
-            alt="Duri Studio"
-            width={60}
+            src="/icon.png"
+            alt=""
+            width={40}
             height={40}
             priority
-            className="h-7 w-auto"
+            className="h-8 w-8 rounded-md"
           />
           <span className="text-display text-lg leading-none">
             Duri Studio
@@ -66,11 +77,14 @@ export default function Navigation() {
         </Link>
 
         <button
+          type="button"
           onClick={() => setOpen((v) => !v)}
-          aria-label="Menu"
+          aria-label={open ? "메뉴 닫기" : "메뉴 열기"}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
           className="flex h-10 w-10 items-center justify-center md:hidden"
         >
-          <span className="relative block h-3 w-5">
+          <span className="relative block h-3 w-5" aria-hidden="true">
             <span
               className={`absolute inset-x-0 top-0 h-px bg-[color:var(--color-fg)] transition-transform ${
                 open ? "translate-y-1.5 rotate-45" : ""
@@ -86,7 +100,10 @@ export default function Navigation() {
       </nav>
 
       {open && (
-        <div className="bg-[color:var(--color-bg)] md:hidden">
+        <div
+          id="mobile-menu"
+          className="bg-[color:var(--color-bg)] md:hidden"
+        >
           <ul className="flex flex-col px-6 py-4">
             {links.map((l) => (
               <li key={l.href}>
